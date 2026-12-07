@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бабуин, Дмитрий — Бабуинопедия</title>
+<style>
+/* Бабуинопедия — оформление в духе Vector 2022, светлая и тёмная тема по настройке устройства */
+:root{--bg:#fff;--bg2:#f8f9fa;--bg3:#eaecf0;--ink:#202122;--sub:#54595d;--line:#a2a9b1;--line2:#c8ccd1;--link:#3366cc;--ibh:#cedff2;--img:#eaecf0;--shadow:rgba(0,0,0,.18);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101418;--bg2:#1b1e22;--bg3:#2a2d32;--ink:#eaecf0;--sub:#a2a9b1;--line:#72777d;--line2:#3a3e44;--link:#88a3e8;--ibh:#22344f;--img:#2a2d32;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101418;--bg2:#1b1e22;--bg3:#2a2d32;--ink:#eaecf0;--sub:#a2a9b1;--line:#72777d;--line2:#3a3e44;--link:#88a3e8;--ibh:#22344f;--img:#2a2d32;--shadow:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Lato,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1400px;margin:0 auto;padding:0 24px}
+
+/* Шапка */
+.hdr{display:flex;align-items:center;gap:14px;min-height:72px;padding:8px 0}
+.burger{position:relative;flex:none}
+.burger summary{list-style:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:2px;cursor:pointer}
+.burger summary::-webkit-details-marker,.toc summary::-webkit-details-marker{display:none}
+.burger summary:hover{background:var(--bg3)}
+.burger .ico{width:18px;height:14px;background:linear-gradient(var(--ink) 0 0) 0 0/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) 0 6px/100% 2px no-repeat,linear-gradient(var(--ink) 0 0) 0 12px/100% 2px no-repeat}
+.menu{position:absolute;top:40px;left:0;z-index:30;width:230px;background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 6px var(--shadow);border-radius:2px;padding:6px 16px 12px;font-size:14px;line-height:1.4}
+.menu h4{font-size:12px;font-weight:normal;color:var(--sub);margin:12px 0 4px;padding-bottom:3px;border-bottom:1px solid var(--line2)}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:4px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink)!important;text-decoration:none!important;flex:none}
+.ball{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff 0%,#e9e9e9 35%,#b9b9b9 75%,#8f8f8f 100%);box-shadow:0 1px 3px rgba(0,0,0,.3);font-family:"Linux Libertine",Georgia,"Times New Roman",serif;font-size:26px;color:#444}
+.wm b{display:block;font-family:"Linux Libertine",Georgia,"Times New Roman",serif;font-weight:normal;font-size:19px;letter-spacing:.05em;line-height:1.15}
+.wm span{display:block;font-size:11.5px;color:var(--sub);line-height:1.25}
+.search{display:flex;flex:1;max-width:500px;margin-left:12px}
+.search input{flex:1;min-width:0;height:32px;border:1px solid var(--line);border-right:0;border-radius:2px 0 0 2px;padding:0 10px 0 34px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath fill='%2372777d' d='M12.2 13.6a7 7 0 1 1 1.4-1.4l5.4 5.4-1.4 1.4zM3 8a5 5 0 1 0 10 0A5 5 0 0 0 3 8'/%3E%3C/svg%3E") no-repeat 10px center}
+.search input:focus{outline:none;border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.search button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:0 2px 2px 0;background:var(--bg2);color:var(--ink);font:inherit;font-size:14px;font-weight:bold;cursor:pointer}
+.user{margin-left:auto;display:flex;gap:16px;font-size:14px;white-space:nowrap}
+
+/* Колонки */
+.cols{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:0 36px;align-items:start}
+.toc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;font-size:14px;line-height:1.4;padding:6px 4px 20px 0}
+.toc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:bold;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line2)}
+.toc summary::after{content:"скрыть";font-weight:normal;font-size:13px;color:var(--link)}
+.toc:not([open]) summary::after{content:"показать"}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc ol ol{padding-left:14px}
+.toc li{margin:6px 0}
+.toc a.cur{color:var(--ink);font-weight:bold}
+.content{min-width:0;padding-bottom:8px}
+
+/* Заголовок и вкладки */
+h1{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:normal;font-size:1.8em;line-height:1.375;margin:6px 0 0;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.vtabs{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;margin:0 0 10px}
+.vtabs span{display:flex;flex-wrap:wrap}
+.vtabs a{display:block;padding:7px 8px 6px}
+.vtabs a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-decoration:none}
+.sub{font-size:13px;color:var(--sub);margin:0 0 14px}
+h2{font-family:"Linux Libertine","Georgia","Times",serif;font-weight:normal;font-size:1.5em;line-height:1.375;margin:1.1em 0 .4em;padding-bottom:2px;border-bottom:1px solid var(--line);overflow:hidden}
+h3{font-size:1.15em;font-weight:bold;line-height:1.6;margin:.9em 0 .2em}
+p{margin:.4em 0 .6em}
+ol,ul{padding-left:1.6em}
+li{margin-bottom:.1em}
+sup.ref{font-size:11px;line-height:1;vertical-align:super}
+.muted{color:var(--sub);font-style:italic;font-size:14px}
+
+/* Инфобокс */
+.infobox{float:right;clear:right;width:310px;margin:0 0 14px 22px;border:1px solid var(--line);background:var(--bg2);padding:4px;font-size:14px;line-height:1.5}
+.infobox .ttl{background:var(--ibh);text-align:center;font-weight:bold;font-size:16px;padding:6px}
+.infobox .pic{margin:4px 0 2px}
+.infobox .pic img{display:block;width:100%;height:auto}
+.infobox .cap{text-align:center;color:var(--sub);font-size:13px;margin-bottom:4px}
+.infobox table{width:100%;border-collapse:collapse}
+.infobox th{text-align:left;vertical-align:top;width:42%;padding:4px 6px;font-weight:bold}
+.infobox td{vertical-align:top;padding:4px 6px}
+.infobox .sec th{background:var(--ibh);text-align:center;width:auto}
+
+/* Галереи */
+.gal{display:grid;gap:10px;margin:12px 0 4px;clear:both}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+.gauto{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.fig{border:1px solid var(--line2);background:var(--bg2);padding:3px;margin:0}
+.fig .im{background:var(--img);overflow:hidden;border:1px solid var(--line2)}
+.fig img{display:block;width:100%;height:100%;object-fit:cover}
+.fig figcaption{font-size:13px;line-height:1.4;padding:4px 3px 2px}
+.g4 .im{aspect-ratio:1.48}
+.g3 .im{aspect-ratio:1.6}
+.g2 .im{aspect-ratio:1.17}
+.gauto .im{aspect-ratio:1.5}
+.galcap{font-size:13px;color:var(--sub);font-style:italic;margin:2px 0 12px}
+.tright{float:right;clear:right;width:310px;margin:4px 0 12px 22px}
+.tright .im{aspect-ratio:2.1}
+.gshot{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gshot .im{aspect-ratio:1.9}
+.gshot img{object-position:0 0}
+.fig img,.infobox .pic img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lbx img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+.lbc{color:#eaecf0;font-size:14px;margin-top:10px;text-align:center;max-width:900px}
+
+ol.refs{font-size:14px}
+.cats{clear:both;border:1px solid var(--line);background:var(--bg2);padding:6px 10px;margin:24px 0 8px;font-size:14px}
+
+/* Подвал */
+.foot{border-top:1px solid var(--line2);margin-top:24px;padding:16px 0 36px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.foot p{margin:0 0 6px}
+.flinks{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
+
+@media (max-width:999px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;max-height:none;border:1px solid var(--line2);background:var(--bg2);padding:8px 12px;margin:0 0 6px}
+  .toc:not([open]) summary{border-bottom:0;margin:0;padding:0}
+  .user a:not(:last-child){display:none}
+}
+@media (max-width:720px){
+  .page{padding:0 14px}
+  .hdr{flex-wrap:wrap;gap:10px}
+  .wm span{display:none}
+  .search{order:5;flex:1 0 100%;max-width:none;margin:0}
+  .infobox,.tright{float:none;width:100%;margin:10px 0}
+  .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){.g3,.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="hdr">
+  <details class="burger"><summary aria-label="Главное меню"><span class="ico"></span></summary>
+    <nav class="menu">
+      <h4>Навигация</h4>
+      <ul><li><a href="#top">Заглавная страница</a></li><li><a href="#top">Рубрикация</a></li><li><a href="#top">Указатель А — Я</a></li><li><a href="#top">Избранные статьи</a></li><li><a href="#top">Случайная статья</a></li><li><a href="#top">Текущие события</a></li></ul>
+      <h4>Участие</h4>
+      <ul><li><a href="#top">Сообщить об ошибке</a></li><li><a href="#top">Сообщество</a></li><li><a href="#top">Форум</a></li><li><a href="#top">Свежие правки</a></li><li><a href="#top">Справка</a></li></ul>
+    </nav>
+  </details>
+  <a class="logo" href="#top"><span class="ball">Б</span><span class="wm"><b>БАБУИНОПЕДИЯ</b><span>Официальная биография Дмитрия Бабуина</span></span></a>
+  <div class="search" role="search"><input type="search" placeholder="Искать в Бабуинопедии" aria-label="Искать в Бабуинопедии"><button type="button">Найти</button></div>
+  <nav class="user"><a href="#top">Пожертвовать</a><a href="#top">Создать учётную запись</a><a href="#top">Войти</a></nav>
+</header>
+<div class="cols">
+<details class="toc" id="tocnav" open><summary>Содержание</summary><ol id="toclist"><li><a href="#top">(Начало)</a></li><li><a href="#name">Происхождение имени</a></li><li><a href="#bio">Биография</a><ol><li><a href="#early">Происхождение и ранние годы</a></li><li><a href="#youth">Детство и юность</a></li><li><a href="#adult">Взрослая жизнь</a></li></ol></li><li><a href="#poker">Покер</a></li><li><a href="#zavozy">Завозы</a></li><li><a href="#position">Общественная позиция</a></li><li><a href="#hobby">Увлечения</a></li><li><a href="#notes">Примечания</a></li><li><a href="#links">Ссылки</a></li></ol></details>
+<main class="content">
+<h1>Бабуин, Дмитрий</h1>
+<nav class="vtabs"><span><a class="on" href="#top">Статья</a><a href="#top">Обсуждение</a></span><span><a class="on" href="#top">Читать</a><a href="#top">Править</a><a href="#top">История</a><a href="#top">Инструменты ▾</a></span></nav>
+<div class="sub">Материал из Бабуинопедии — свободной энциклопедии</div>
+
+<div class="infobox">
+  <div class="ttl">Дмитрий Бабуин</div>
+  <div class="pic"><img alt="Дмитрий Бабуин" src="./img/portrait.jpg"></div>
+  <div class="cap">Дмитрий Бабуин в 2026 году</div>
+  <table>
+    <tbody><tr><th>Имя при рождении</th><td>Дмитрий ??</td></tr>
+    <tr><th>Псевдоним</th><td>6A6ARH6A6yNH</td></tr>
+    <tr><th>Дата рождения</th><td>?? ?? <a href="https://ru.wikipedia.org/wiki/1987" target="_blank" rel="noopener">1987</a></td></tr>
+    <tr><th>Место рождения</th><td><a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0" target="_blank" rel="noopener">Самара</a>, <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%A1%D0%A4%D0%A1%D0%A0" target="_blank" rel="noopener">РСФСР</a>, <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%A1%D0%A1%D0%A0" target="_blank" rel="noopener">СССР</a></td></tr>
+    <tr><th>Гражданство</th><td><a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0" target="_blank" rel="noopener">Самара</a> (с 1987)</td></tr>
+    <tr><th>Род деятельности</th><td>стример, художник, коллекционер антиквариата советского периода, покерист</td></tr>
+    <tr><th>Мать</th><td>мама</td></tr>
+    <tr><th>Отец</th><td><i>неизвестен</i></td></tr>
+    <tr class="sec"><th colspan="2">Стриминг</th></tr>
+    <tr><th>Платформа</th><td><a href="https://www.twitch.tv/di_rubens" target="_blank" rel="noopener">Twitch</a></td></tr>
+    <tr><th>Известен по</th><td>«Изоляция с подписчиком» (с 4 декабря 2026)</td></tr>
+    <tr><th>Звания</th><td>Герой Кино-войны<br>Герой чата сопротивления</td></tr>
+    <tr><th>Награды</th><td>Самые прибыльные донаты за 6 декабря 2026 года (от донатера Олечки)</td></tr>
+  </tbody></table>
+</div>
+
+<p><b>Дми́трий Бабуи́н</b> (<a href="https://www.twitch.tv/di_rubens" target="_blank" rel="noopener">Twitch</a>: <i>6A6ARH6A6yNH</i>; при рождении — <b>Дмитрий ??</b>; род. ?? ?? <a href="https://ru.wikipedia.org/wiki/1987" target="_blank" rel="noopener">1987</a>, <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0" target="_blank" rel="noopener">Самара</a>, <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%A1%D0%A4%D0%A1%D0%A0" target="_blank" rel="noopener">РСФСР</a>) — российский <a href="https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B5%D1%80" target="_blank" rel="noopener">стример</a>, <a href="https://ru.wikipedia.org/wiki/%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%BD%D0%B8%D0%BA" target="_blank" rel="noopener">художник</a>, коллекционер антиквариата советского периода и <a href="https://ru.wikipedia.org/wiki/%D0%BF%D0%BE%D0%BA%D0%B5%D1%80%D0%B8%D1%81%D1%82" target="_blank" rel="noopener">покерист</a>. Первый подписчик в проекте «Изоляция с подписчиком» российской стримерши <a href="https://www.twitch.tv/di_rubens" target="_blank" rel="noopener">DI_RUBENS</a> (с 4 декабря 2026 года). Возглавлял битву с чатом в Первой <a href="#zavozy">Кино-войне</a> 6 декабря 2026 года; герой войны, герой чата сопротивления<sup class="ref"><a href="#ref2">[2]</a></sup>.</p>
+<p>Гражданин Самары (с 1987 года). Удостоен самых прибыльных донатов за 6 декабря 2026 года от донатера Олечки.</p>
+
+
+<h2 id="name">Происхождение имени</h2>
+<p>Точно не известно, почему Дмитрий выбрал себе никнейм <i>6A6ARH6A6yNH</i> (рус. <i>Бабуин</i>). Существует несколько версий, ни одна из которых не имеет доказательной базы; они оспариваются по сей день. Согласно одной из версий, Дмитрий страстно увлекался изучением <a href="https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BC%D0%B0%D1%82%D1%8B" target="_blank" rel="noopener">приматов</a> и проводил много времени за просмотром документальных советских фильмов на бобинах и кинопроекторе у себя дома, что впоследствии повлияло на выбор никнейма. Согласно другой, псевдоним происходит от излишней самокритичности и низкой самооценки Дмитрия, ассоциирующего себя с «недочеловеком», «человеком с ограниченными возможностями» и искусственно занижающего свой статус в природной <a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D1%89%D0%B5%D0%B2%D0%B0%D1%8F_%D1%86%D0%B5%D0%BF%D1%8C" target="_blank" rel="noopener">пищевой цепи</a>.</p>
+
+<h2 id="bio">Биография</h2>
+<h3 id="early">Происхождение и ранние годы</h3>
+<p>Дмитрий Бабуин родился в 1987 году в Самаре в семье, состоявшей из мамы и бабушки. Отца Дмитрий никогда не видел: тот покинул его мать ещё до рождения сына. Как Дмитрий рассказал на стриме 5 декабря 2026 года, однажды он мог видеть отца вживую, когда тот зашёл в гости по каким-то делам. Однако подтвердить достоверность этого события Дмитрий не может: ему тогда был всего один год, и историю он знает со слов мамы<sup class="ref"><a href="#ref1">[1]</a></sup>.</p>
+<p>Детство Дмитрий провёл с бабушкой, которая занималась воспитанием ребёнка, пока мама пыталась прокормить семью, пропадая на работах. Впоследствии большая любовь бабушки к единственному внуку переросла в <a href="https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%BE%D0%BF%D0%B5%D0%BA%D0%B0" target="_blank" rel="noopener">гиперопеку</a>, ставшую деструктивной составляющей жизни Дмитрия.</p>
+
+<h3 id="youth">Детство и юность</h3>
+<p>Дмитрий был спокойным и тихим ребёнком; по его собственным воспоминаниям, в школе у него не было кличек. Российская стримерша DI_RUBENS (Таисия Игоревна) иногда напоминает ему его классную руководительницу, что косвенно указывает на хорошие отношения с людьми в школе. Из воспоминаний, которыми Дмитрий поделился на стриме 6 декабря 2026 года, следует, что в детстве он увлекался рисованием и был наблюдательным ребёнком, проводившим много времени на улице. В его ранних картинах особенно часто можно увидеть увлечение сложными механизмами и техникой, которое позже перерастёт в любовь к радио- и кинотехнике<sup class="ref"><a href="#ref2">[2]</a></sup>.</p>
+
+<div class="gal g4">
+  <figure class="fig"><div class="im"><img alt="" src="./img/titanic.jpg"></div><figcaption>«Документальный снимок» (карандаш)</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/crane.jpg"></div><figcaption>Плавучий кран (цветной карандаш)</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/ship.jpg"></div><figcaption>Теплоход на реке</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/plane.jpg"></div><figcaption>Самолёт «Антошка»</figcaption></figure>
+</div>
+<div class="galcap">Ранние рисунки Дмитрия, продемонстрированные на стриме 6 декабря 2026 года</div>
+
+<p>О подростковых годах Дмитрия информации почти не сохранилось. Известно, что после школы он не учился в университете, предпочтя обучение на <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B0%D1%80%D1%89%D0%B8%D0%BA" target="_blank" rel="noopener">сварщика</a>. Пройти курсы Дмитрий не смог: по его словам, на курсах постоянно не хватало металла для достаточной практики перед экзаменами, из-за чего он провалил финальные испытания, не сумев создать герметичный сварочный шов. Дмитрий признаёт, что у него нет предрасположенности и таланта к сварке, но считает, что при достаточном количестве попыток — «скорее всего бы смог»<sup class="ref"><a href="#ref1">[1]</a></sup>.</p>
+<p>Всё детство, отрочество и взрослая жизнь Дмитрия проходят в одной и той же квартире в Самаре. В этой же квартире был проведён стрим-ивент «Изоляция с подписчиком» стримерши DI_RUBENS.</p>
+
+<h3 id="adult">Взрослая жизнь</h3>
+<p>Провалив финальные испытания на курсах сварки, Дмитрий перепробовал себя во многих сферах, находясь в постоянном поиске работы и лучшего предложения. Переломным моментом в его карьере стало знакомство в начале <a href="https://ru.wikipedia.org/wiki/2010-%D0%B5" target="_blank" rel="noopener">2010-х</a> с продавцом радиотехники на одном из блошиных рынков Самары. Разговорившись о любимой теме, продавец предложил Дмитрию поработать вместе с ним на книжном складе. Работа была пыльной, но стабильной: Дмитрий собирал книги по стеллажам, отмечал их количество в специальном документе и приносил на сверку менеджеру. До конца не ясно, имел ли Дмитрий в виду <a href="https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0" target="_blank" rel="noopener">библиотеку</a>, называя место книжным складом, а «девочку за столом» — библиотекарем.</p>
+<p>Работа на складе не устроила Дмитрия, и в поисках лучшей зарплаты он постоянно уходил с неё, правда, всегда возвращаясь. Так он проработал несколько лет, прежде чем попал под сокращение. По заявлениям Дмитрия, на работе им всегда были довольны.</p>
+<p>Попав под сокращение, Дмитрий задумался, что делать дальше. Совместив любовь к покупке радиотехники, ради которой он часто ездил по незнакомым адресам, ему пришла в голову идея стать <a href="https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D1%80%D1%8C%D0%B5%D1%80" target="_blank" rel="noopener">курьером</a>. Однажды на улице Дмитрий остановил курьера и расспросил его о профессии и зарплате. Рассказ воодушевил Бабуина, и он начал искать работу онлайн на сайте «<a href="https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D0%B8%D1%82%D0%BE" target="_blank" rel="noopener">Авито</a>». Найти работу было непросто: рынок интернет-объявлений в России только набирал оборот, модерация не поспевала за трендом, и Дмитрий много раз становился жертвой мошенников, которые предлагали работу не из объявления либо пытались обмануть, часто не перезванивая.</p>
+<p>Дмитрий был настырен. По собственному заявлению, он часто звонил по новым объявлениям с новыми телефонами, но ему отвечали уже знакомые компании и голоса, предлагающие несуществующие и сомнительные подработки. Это ввергло его в депрессию, пока он не открыл для себя <a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0" target="_blank" rel="noopener">перепродажу</a> б/у электроники. Оставив надежды стать курьером, Бабуин начал исследовать самарские мусорки в поисках выброшенной техники. Давняя любовь к электронике и поп-культуре быстро помогла ему найти первые сокровища, которые он успешно продал. К сожалению, негативный опыт доставки радиотехники и амбиции сделать упаковку, дающую стопроцентную гарантию защиты товара, погубили бизнес: по словам Бабуина, упаковка одной посылки занимала у него от 5 часов, а в редких случаях и все 10. Это положило конец серьёзной торговле радиотехникой и закрыло Дмитрию дорогу в мир большого бизнеса, хотя изредка он продаёт штучные элементы своей коллекции и по сей день.</p>
+<p>Оставшись без работы в 2013—2014 годах, Дмитрий полностью перешёл на спонсорство от своей мамы, которое продолжается и по сей день. На оставшиеся от перепродажи техники деньги Бабуин купил новый кнопочный телефон <a href="https://ru.wikipedia.org/wiki/Series_40" target="_blank" rel="noopener">Nokia S40</a> и скачал на него игры, среди которых оказался <a href="https://ru.wikipedia.org/wiki/%D0%BF%D0%BE%D0%BA%D0%B5%D1%80" target="_blank" rel="noopener">покер</a>.</p>
+
+<h2 id="poker">Покер</h2>
+<p>Поначалу Дмитрий играл в покер на кнопочном телефоне, преимущественно с офлайн-ботами, которых, по его словам, «обыграть было, ну, очень легко!». Азарт быстро взял своё, и Дмитрий начал играть с людьми на виртуальные фишки на сайте <a href="https://ru.wikipedia.org/wiki/PokerStars" target="_blank" rel="noopener">PokerStars</a>. Несколько месяцев он то запойно играл, то терял интерес к игре на неделю, то возвращался обратно. Переломным моментом в его покерной карьере стал покерный турнир с комментариями <a href="https://ru.wikipedia.org/wiki/%D0%A1%D1%91%D0%BC%D0%B8%D0%BD%2C_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87" target="_blank" rel="noopener">Михаила Сёмина</a> и <a href="https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%2C_%D0%98%D0%BB%D1%8C%D1%8F_%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D0%B4%D1%8C%D0%B5%D0%B2%D0%B8%D1%87" target="_blank" rel="noopener">Ильи Городецкого</a>: на этой трансляции Дмитрий узнал о «регулярах» — игроках, зарабатывающих покером на жизнь. Это окончательно разожгло интерес к игре, и Бабуин стал регуляром.</p>
+<p>В 2015 году Дмитрий сделал свой первый депозит в размере 10 $ на «восьмёрке» (покерный сайт), который успешно проиграл. Прошло около двух лет, прежде чем депозит в 15 $ принёс ему выигрыш, который поддерживает его банкролл по сей день.</p>
+
+<div class="gal gshot"><figure class="fig"><div class="im"><img alt="" src="./img/poker-graph.jpg"></div><figcaption>График выигрыша за 97 тыс. рук</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/poker-stats.jpg"></div><figcaption>Статистика за 97 тыс. рук в Hand2Note</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/poker-nl2-graph.jpg"></div><figcaption>График на лимите NL2 (70 тыс. рук)</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/poker-nl2-stats.jpg"></div><figcaption>Статистика на лимите NL2</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/poker-nl4-graph.jpg"></div><figcaption>График на лимите NL4 (27 тыс. рук)</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/poker-nl4-stats.jpg"></div><figcaption>Статистика на лимите NL4</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/bankroll-nov.jpg"></div><figcaption>Учёт банкролла: ноябрь 2026</figcaption></figure><figure class="fig"><div class="im"><img alt="" src="./img/bankroll-oct.jpg"></div><figcaption>Учёт банкролла: октябрь 2026</figcaption></figure></div>
+<div class="galcap">Покерная статистика Дмитрия и таблица банкролла</div>
+
+<h2 id="zavozy">Завозы</h2>
+<div class="muted">Список дополняется</div>
+<p>Дмитрий часто становится катализатором забавных моментов на трансляции, которые одновременно приводят в ужас и вызывают зависимость. Только за декабрь 2026 года Дмитрий:</p>
+<ol>
+  <li>Произнёс монолог о своей жизни, стоя целый час на <a href="https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D1%81%D0%BA%D0%B0_%D0%A1%D0%B0%D0%B4%D1%85%D1%83" target="_blank" rel="noopener">гвоздях</a>; монолог послужил основным источником этой биографии<sup class="ref"><a href="#ref1">[1]</a></sup>.</li>
+  <li>Впервые попробовал <a href="https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%B4%D0%BE_%D0%9F%D0%B8%D1%86%D1%86%D0%B0" target="_blank" rel="noopener">Додо Пиццу</a>.</li>
+  <li>Показал пятку в кадр.</li>
+  <li>Записал свой первый <a href="https://ru.wikipedia.org/wiki/TikTok" target="_blank" rel="noopener">TikTok</a> под композицию «Ты не бойся ночи, ведь я рядом»<sup class="ref"><a href="#ref3">[3]</a></sup>.</li>
+  <li>Пытался надуть бассейн через сквозной клапан для слива воды.</li>
+  <li>Провёл первую кино-хейтерскую войну с чаттерами канала DI_RUBENS<sup class="ref"><a href="#ref4">[4]</a></sup>.</li>
+  <li>Показал <a href="https://ru.wikipedia.org/wiki/%D0%90%D1%85%D1%8D%D0%B3%D0%B0%D0%BE" target="_blank" rel="noopener">ахегао</a>.</li>
+</ol>
+<div class="gal g3">
+  <figure class="fig"><div class="im"><img alt="" style="object-position:50% 30%" src="./img/pizza.jpg"></div><figcaption>Первое знакомство с «Додо Пиццей»</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/pool.jpg"></div><figcaption>Попытка надуть бассейн через сливной клапан</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" style="object-position:50% 0" src="./img/nails.jpg"></div><figcaption>Монолог на гвоздях</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/heel.jpg"></div><figcaption>Пятка в кадре</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/tiktok.jpg"></div><figcaption>Кадр из первого TikTok</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/ahegao.jpg"></div><figcaption>Ахегао</figcaption></figure>
+</div>
+
+<h2 id="position">Общественная позиция</h2>
+<p>За свою короткую карьеру в интернете Дмитрий Бабуин получил противоречивую репутацию, основанную на его двусмысленных высказываниях и стиле мышления, сформированном фильмами, которые Дмитрий часто использует как основное оправдание и аргументацию своих действий в жизни.</p>
+<p>Поведение Дмитрия часто характеризуется как нарциссическое и эгоистическое. При полной дееспособности и умении формулировать связные мысли, облекая их в длинные, часто многочасовые монологи, Дмитрий, по мнению критиков, всегда действует исходя из собственных интересов. Даже контрастный альтруизм и самопожертвование, которые Бабуин демонстрирует, чтобы получить внимание объекта своей симпатии, расцениваются ими как манипуляции, которые игнорируют желания второго человека и склоняют к удовлетворению потребностей самого Бабуина через лесть, флирт и самоуничижение.</p>
+<p>Дмитрий часто говорит о том, что он человек второго сорта и не достоин вещей в жизни, в том числе отношений с женщинами. Этим он объясняет свою девственность в 39 лет.</p>
+<p>Дмитрий часто выражает эмоции, уходя в крайности, что сформировало образ импозантно-неряшливого персонажа, от которого никогда не знаешь, чего ожидать. С алкоголем не дружит: бокал «Охоты Крепкое» развязывает ему язык и убирает практически все тормоза в разговоре.</p>
+
+<h2 id="hobby">Увлечения</h2>
+<figure class="fig tright"><div class="im"><img alt="" src="./img/room.jpg"></div><figcaption>Основная комната квартиры-музея во время «Изоляции с подписчиком»</figcaption></figure>
+<p>Дмитрий Бабуин — большой энтузиаст радиотехники советского производства, коллекционер <a href="https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%B1%D0%B8%D0%BD%D0%B0" target="_blank" rel="noopener">бобин</a> с оригинальными кинолентами из кинотеатров советского и постсоветского периодов, фанат кино как вида искусства, художник и музыкальный критик.</p>
+<p>В квартире Дмитрия расположен целый музей с сотнями оригинальных бобин с кинолентами, которые он выкупает на аукционах по всей стране. Экспозиция видеокассет насчитывает несколько сотен экземпляров. Также в музее-квартире представлена редкая коллекция журналов по фильму «<a href="https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%BA_%28%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%2C_1997%29" target="_blank" rel="noopener">Титаник</a>» 1997 года и большая коллекция исправно работающей техники из <a href="https://ru.wikipedia.org/wiki/%D0%A1%D0%A1%D0%A1%D0%A0" target="_blank" rel="noopener">СССР</a>. В основной комнате находятся три телевизора, усилитель звука, кинопроектор и несколько музыкальных проекторов.</p>
+<div class="gal g2">
+  <figure class="fig"><div class="im"><img alt="" src="./img/tapes.jpg"></div><figcaption>Стеллажи с видеокассетами</figcaption></figure>
+  <figure class="fig"><div class="im"><img alt="" src="./img/bobins.jpg"></div><figcaption>Коллекция бобин с кинолентами</figcaption></figure>
+</div>
+
+<h2 id="notes">Примечания</h2>
+<ol class="refs">
+  <li id="ref1">↑ <i>DI_RUBENS.</i> Изоляция с подписчиком. Монолог Дмитрия о своей жизни // <a href="https://www.twitch.tv/di_rubens" target="_blank" rel="noopener">Twitch</a>. — 2026. — 5 декабря.</li>
+  <li id="ref2">↑ <i>DI_RUBENS.</i> Изоляция с подписчиком. День 3 // <a href="https://www.twitch.tv/di_rubens" target="_blank" rel="noopener">Twitch</a>. — 2026. — 6 декабря.</li>
+  <li id="ref3">↑ <a href="https://www.tiktok.com/@tomirixi/video/7715733669960240392" target="_blank" rel="noopener">Первый TikTok Дмитрия</a> // TikTok (@tomirixi). — 2026.</li>
+  <li id="ref4">↑ <a href="https://www.twitch.tv/di_rubens/clip/TolerantSwissBoarNotATK-NSc31_BbxJwD6euF" target="_blank" rel="noopener">Кино-хейтерская война</a> // Twitch-клип канала di_rubens. — 2026.</li>
+</ol>
+
+<h2 id="links">Ссылки</h2>
+<ul class="links">
+  <li><a href="https://www.tiktok.com/@tomirixi/video/7715733669960240392" target="_blank" rel="noopener">tiktok.com/@tomirixi/video/7715733669960240392</a></li>
+  <li><a href="https://www.twitch.tv/di_rubens/clip/TolerantSwissBoarNotATK-NSc31_BbxJwD6euF" target="_blank" rel="noopener">twitch.tv/di_rubens/clip/TolerantSwissBoarNotATK-NSc31_BbxJwD6euF</a></li>
+</ul>
+
+<div class="cats"><b><a href="#top">Категории</a></b>: <a href="#top">Персоналии по алфавиту</a> | <a href="#top">Родившиеся в 1987 году</a> | <a href="#top">Родившиеся в Самаре</a> | <a href="#top">Стримеры России</a> | <a href="#top">Коллекционеры России</a> | <a href="#top">Покеристы России</a> | <a href="#top">Герои Кино-войны</a></div>
+</main>
+</div>
+<footer class="foot">
+  <p>Последнее изменение этой страницы: <span id="lastmod">7 декабря 2026 года</span>.</p>
+  <p>Текст доступен по лицензии сервера «Официальная биография Дмитрия Бабуина».</p>
+  <ul class="flinks"><li><a href="#top">Политика конфиденциальности</a></li><li><a href="#top">Описание Бабуинопедии</a></li><li><a href="#top">Отказ от ответственности</a></li><li><a href="#top">Свяжитесь с нами</a></li><li><a href="#top">Мобильная версия</a></li></ul>
+</footer>
+</div>
+<script>(function(){
+  function upd(){
+    var hs = document.querySelectorAll('.content h2[id], .content h3[id]'), cur = null;
+    for (var i = 0; i < hs.length; i++) if (hs[i].getBoundingClientRect().top < 120) cur = hs[i].id;
+    var as = document.querySelectorAll('#toclist a');
+    for (var j = 0; j < as.length; j++) { var h = as[j].getAttribute('href').slice(1); as[j].classList.toggle('cur', cur ? h === cur : h === 'top'); }
+  }
+  var t = document.getElementById('tocnav');
+  if (t && window.matchMedia && matchMedia('(max-width: 999px)').matches) t.open = false;
+  var q = 0;
+  addEventListener('scroll', function(){ if (!q) { q = 1; requestAnimationFrame(function(){ q = 0; upd(); }); } }, { passive: true });
+  document.addEventListener('click', function(e){
+    var im = e.target.closest && e.target.closest('.fig img, .infobox .pic img');
+    if (!im || document.body.classList.contains('editing')) return;
+    e.preventDefault();
+    var o = document.createElement('div'); o.className = 'lbx';
+    var i = new Image(); i.src = im.src; i.alt = ''; o.appendChild(i);
+    var f = im.closest('.fig'), cap = f && f.querySelector('figcaption');
+    if (cap) { var c = document.createElement('div'); c.className = 'lbc'; c.textContent = cap.textContent; o.appendChild(c); }
+    o.addEventListener('click', function(){ o.remove(); });
+    document.body.appendChild(o);
+  });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') { var o = document.querySelector('.lbx'); if (o) o.remove(); } });
+  window.babTocUpdate = upd; upd();
+})();</script>
+</body>
+</html>
